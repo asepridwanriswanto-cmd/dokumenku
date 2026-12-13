@@ -24,12 +24,14 @@
         }
         .nav-brand { font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .nav-brand span { color: #3b82f6; }
-		        .nav-links { display: flex; gap: 20px; align-items: center; }
+        
+        .nav-links { display: flex; gap: 20px; align-items: center; }
         .nav-links a:not(.nav-back) { color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
         .nav-links a:not(.nav-back):hover { color: #3b82f6; }
+
         .nav-back { 
             color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.9rem; 
-            padding: 0.5rem 1rem; border-radius: 8px; background: #f1f5f9; transition: all 0.2s; 
+            padding: 0.5rem 1rem; border-radius: 8px; background: #f1f5f9; transition: all 0.2s; margin-left: 10px;
         }
         .nav-back:hover { color: #0f172a; background: #e2e8f0; }
 
@@ -73,14 +75,14 @@
 </head>
 <body>
 
-        <nav class="custom-navbar">
+    <nav class="custom-navbar">
         <a href="/" class="nav-brand">
             <span>📄</span> Dokumenku
         </a>
         <div class="nav-links">
             <a href="/tentang/">Tentang</a>
             <a href="/kontak/">Kontak</a>
-            <a href="/" class="nav-back" style="margin-left: 10px;">← Kembali</a>
+            <a href="/" class="nav-back">← Kembali</a>
         </div>
     </nav>
 
