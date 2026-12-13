@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surat Perjanjian Sewa Menyewa - Dokumenku</title>
+    
+    
+    <meta name="description" content="Buat Surat Perjanjian Sewa Menyewa secara instan di Dokumenku. Cukup isi formulir dan langsung cetak sebagai PDF.">
+    
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
-         
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; color: #334155; }
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; color: #334155; display: flex; flex-direction: column; min-height: 100vh; }
         
          
         .custom-navbar { 
@@ -26,19 +31,18 @@
         .nav-back:hover { color: #0f172a; background: #e2e8f0; }
 
          
-        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 1rem; }
+        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 1rem; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%;}
         .form-container { 
             background: white; padding: 2.5rem; border-radius: 16px; 
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); 
             border: 1px solid #e2e8f0; 
+            margin-left: auto !important; margin-right: auto !important; width: 100%;
         }
         
          
         h2 { color: #0f172a; font-weight: 800; margin-bottom: 1.5rem; font-size: 1.75rem; letter-spacing: -0.5px; }
         h3 { color: #1e293b; font-weight: 700; margin-bottom: 1rem; font-size: 1.25rem; }
         label { font-weight: 600 !important; color: #475569; font-size: 0.9rem; margin-bottom: 0.4rem !important; display: block; }
-        
-         
         input, select, textarea { 
             font-family: 'Inter', sans-serif; padding: 0.75rem !important; 
             border: 1px solid #cbd5e1 !important; border-radius: 8px !important; 
@@ -48,25 +52,24 @@
             outline: none; border-color: #3b82f6 !important; background: white; 
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); 
         }
-        
-         
-        button { font-family: 'Inter', sans-serif; transition: all 0.2s; border-radius: 8px !important; }
+        button { font-family: 'Inter', sans-serif; transition: all 0.2s; border-radius: 8px !important; cursor: pointer;}
         button:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
         
          
         .top-bar, header.cover, footer { display: none !important; }
         main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
-		         
-        .form-container {
-            margin-left: auto !important;
-            margin-right: auto !important;
-            width: 100%;
+
+         
+        .site-footer {
+            background-color: #ffffff; border-top: 1px solid #e2e8f0;
+            padding: 2rem 1rem; text-align: center; margin-top: auto;
         }
+        .site-footer p { color: #64748b; font-size: 0.95rem; margin: 0; }
+        .site-footer strong { color: #0f172a; }
     </style>
 </head>
 <body>
 
-    
     <nav class="custom-navbar">
         <a href="/" class="nav-brand">
             <span>📄</span> Dokumenku
@@ -74,7 +77,6 @@
         <a href="/" class="nav-back">← Kembali ke Beranda</a>
     </nav>
 
-    
     <main class="content-wrapper">
         <style>
 /* Desain Form Input (Tampilan Web) */
@@ -257,6 +259,12 @@ function buatSurat() {
 }
 </script>
     </main>
+
+    
+    <footer class="site-footer">
+        <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">Dibuat untuk mempermudah urusan administrasi Anda.</p>
+    </footer>
 
 </body>
 </html>
