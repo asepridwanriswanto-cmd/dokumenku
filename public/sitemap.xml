@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+  </url><url>
+    <loc>http://localhost:1313/daftar-pustaka/</loc>
+  </url><url>
+    <loc>http://localhost:1313/invoice-umkm/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-izin/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-keterangan-penghasilan/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-kuasa/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-lamaran-kerja/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-pengantar-rt-rw/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-resign/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-sewa-menyewa/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-bebas-narkoba/</loc>
+  </url><url>
+    <loc>http://localhost:1313/surat-penghasilan/</loc>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+  </url>
+</urlset>

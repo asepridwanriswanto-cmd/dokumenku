@@ -1,0 +1,7 @@
+baseURL = 'https://contoh.pages.dev/'
+languageCode = 'id-id'
+title = 'Dokumenku'
+theme = 'ananke'
+
+[markup.goldmark.renderer]
+unsafe = true
