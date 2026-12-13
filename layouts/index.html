@@ -27,6 +27,10 @@
         }
         .nav-brand { font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; }
         .nav-brand span { color: #3b82f6; }
+		
+		        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: #3b82f6; }
 
         /* HERO SECTION */
         .hero-modern {
@@ -80,9 +84,13 @@
 </head>
 <body>
 
-    <nav class="custom-navbar">
+        <nav class="custom-navbar">
         <div class="nav-brand">
             <span>📄</span> Dokumenku
+        </div>
+        <div class="nav-links">
+            <a href="/tentang/">Tentang</a>
+            <a href="/kontak/">Kontak</a>
         </div>
     </nav>
 
