@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel &amp; Tips - Dokumenku</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; color: #334155; display: flex; flex-direction: column; min-height: 100vh; }
+
+         
+        .custom-navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000; }
+        .nav-brand { font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-brand span { color: #3b82f6; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a:not(.nav-back) { color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:not(.nav-back):hover { color: #3b82f6; }
+        .nav-back { color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 8px; background: #f1f5f9; margin-left: 10px; }
+        .nav-back:hover { color: #0f172a; background: #e2e8f0; }
+
+         
+        .content-wrapper { max-width: 1100px; margin: 2.5rem auto 4rem auto; padding: 0 1rem; flex: 1; width: 100%; }
+        .blog-header { text-align: center; margin-bottom: 2.5rem; }
+        .blog-header h1 { font-size: 2.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+        .blog-header p { color: #64748b; font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+
+         
+        .slider-section { margin-bottom: 3.5rem; }
+        .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .slider-label { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #3b82f6; }
+        .slider-controls { display: flex; align-items: center; gap: 0.5rem; }
+        .slider-counter { font-size: 0.85rem; font-weight: 700; color: #64748b; margin-right: 0.5rem; }
+        .nav-btn {
+            width: 36px; height: 36px; border-radius: 50%; border: 1px solid #cbd5e1;
+            background: white; color: #1e293b; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .nav-btn:hover { background: #3b82f6; color: white; border-color: #3b82f6; }
+
+        .slider-viewport { overflow: hidden; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
+        .slider-track { display: flex; transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .slide-item {
+            flex: 0 0 100%; min-width: 100%;
+            background: white; border: 1px solid #e2e8f0;
+            display: grid; grid-template-columns: 1.3fr 0.7fr;
+            text-decoration: none; overflow: hidden;
+        }
+        .slide-content { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .slide-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .slide-badge {
+            background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 800;
+            padding: 0.3rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .slide-date { font-size: 0.85rem; color: #94a3b8; font-weight: 600; }
+        .slide-title {
+            font-size: 1.85rem; font-weight: 800; color: #0f172a; line-height: 1.3;
+            margin-bottom: 1rem; letter-spacing: -0.5px;
+        }
+        .slide-excerpt { color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 1.75rem; }
+        .slide-cta {
+            align-self: flex-start; background: #2563eb; color: white;
+            padding: 0.7rem 1.4rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+        .slide-item:hover .slide-cta { background: #1d4ed8; }
+
+         
+        .slide-visual {
+            background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 2rem; position: relative; overflow: hidden; border-left: 1px solid #e2e8f0;
+        }
+        .slide-visual::before {
+            content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+            background: rgba(59, 130, 246, 0.12); top: -60px; right: -60px;
+        }
+        .slide-visual::after {
+            content: ''; position: absolute; width: 140px; height: 140px; border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12); bottom: -40px; left: -40px;
+        }
+        .visual-icon {
+            font-size: 4rem; background: white; width: 110px; height: 110px;
+            border-radius: 24px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12); z-index: 1; margin-bottom: 1rem;
+        }
+        .visual-caption { z-index: 1; font-size: 0.85rem; font-weight: 700; color: #475569; text-align: center; }
+
+         
+        .section-title { font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; }
+        .grid-card {
+            background: white; border-radius: 16px; border: 1px solid #e2e8f0;
+            display: flex; flex-direction: column; text-decoration: none;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03); transition: all 0.25s;
+            overflow: hidden;
+        }
+        .grid-card:hover { transform: translateY(-5px); box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.1); border-color: #bfdbfe; }
+        .grid-top-bar { height: 6px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); }
+        .grid-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+        .grid-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.78rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+        .grid-card h3 { font-size: 1.15rem; font-weight: 700; color: #1e293b; line-height: 1.45; margin-bottom: 0.75rem; }
+        .grid-summary { color: #64748b; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem; flex: 1; }
+        .read-more { color: #2563eb; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 4px; }
+
+         
+        .site-footer { background-color: #ffffff; border-top: 1px solid #e2e8f0; padding: 2rem 1rem; text-align: center; margin-top: auto; }
+        .site-footer p { color: #64748b; font-size: 0.95rem; margin: 0; }
+        .site-footer strong { color: #0f172a; }
+
+        @media (max-width: 768px) {
+            .slide-item { grid-template-columns: 1fr; }
+            .slide-visual { display: none; }
+            .slide-content { padding: 1.75rem; }
+            .slide-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="custom-navbar">
+        <a href="/" class="nav-brand"><span>📄</span> Dokumenku</a>
+        <div class="nav-links">
+            <a href="/blog/">Blog</a>
+            <a href="/tentang/">Tentang</a>
+            <a href="/kontak/">Kontak</a>
+            <a href="/" class="nav-back">← Kembali</a>
+        </div>
+    </nav>
+
+    <main class="content-wrapper">
+        <div class="blog-header">
+            <h1>Artikel &amp; Tips</h1>
+            <p>Kumpulan panduan, tips, dan informasi seputar administrasi, karier, dan pendidikan.</p>
+        </div>
+
+        
+        
+        
+        <div class="slider-section">
+            <div class="slider-header">
+                <span class="slider-label">✨ Artikel Terbaru</span>
+                <div class="slider-controls">
+                    <span class="slider-counter" id="sliderCounter">1 / 3</span>
+                    <button class="nav-btn" onclick="moveSlide(-1)" aria-label="Sebelumnya">‹</button>
+                    <button class="nav-btn" onclick="moveSlide(1)" aria-label="Berikutnya">›</button>
+                </div>
+            </div>
+
+            <div class="slider-viewport">
+                <div class="slider-track" id="sliderTrack">
+                    
+                    <a href="/blog/tips-membuat-surat-lamaran/" class="slide-item">
+                        <div class="slide-content">
+                            <div class="slide-meta">
+                                <span class="slide-badge">Artikel #1</span>
+                                <span class="slide-date">13 December 2026 • 1 menit baca</span>
+                            </div>
+                            <h2 class="slide-title">5 Tips Membuat Surat Lamaran Kerja Agar Cepat Diterima HRD</h2>
+                            <p class="slide-excerpt">Membuat surat lamaran kerja tidak boleh sembarangan. HRD hanya membutuhkan waktu beberapa detik untuk menilai apakah surat Anda layak dibaca …</p>
+                            <span class="slide-cta">Baca Artikel Lengkap →</span>
+                        </div>
+                        <div class="slide-visual">
+                            <div class="visual-icon">📰</div>
+                            <div class="visual-caption">Dokumenku Editorial<br>Panduan Administrasi</div>
+                        </div>
+                    </a>
+                    
+                    <a href="/blog/cara-mengurus-surat-izin/" class="slide-item">
+                        <div class="slide-content">
+                            <div class="slide-meta">
+                                <span class="slide-badge">Artikel #2</span>
+                                <span class="slide-date">12 December 2026 • 1 menit baca</span>
+                            </div>
+                            <h2 class="slide-title">Cara Mengurus Surat Izin yang Baik dan Benar</h2>
+                            <p class="slide-excerpt">Surat izin adalah dokumen penting jika Anda berhalangan hadir. Pastikan Anda menggunakan format baku dan melampirkan tanda tangan orang tua …</p>
+                            <span class="slide-cta">Baca Artikel Lengkap →</span>
+                        </div>
+                        <div class="slide-visual">
+                            <div class="visual-icon">📰</div>
+                            <div class="visual-caption">Dokumenku Editorial<br>Panduan Administrasi</div>
+                        </div>
+                    </a>
+                    
+                    <a href="/blog/pentingnya-surat-keterangan-domisili/" class="slide-item">
+                        <div class="slide-content">
+                            <div class="slide-meta">
+                                <span class="slide-badge">Artikel #3</span>
+                                <span class="slide-date">11 December 2026 • 1 menit baca</span>
+                            </div>
+                            <h2 class="slide-title">Pentingnya Surat Keterangan Domisili untuk Warga Baru</h2>
+                            <p class="slide-excerpt">Saat pindah ke wilayah baru, Anda memerlukan Surat Keterangan Domisili untuk mengurus KTP atau keperluan bank. Buat surat pengantarnya …</p>
+                            <span class="slide-cta">Baca Artikel Lengkap →</span>
+                        </div>
+                        <div class="slide-visual">
+                            <div class="visual-icon">📰</div>
+                            <div class="visual-caption">Dokumenku Editorial<br>Panduan Administrasi</div>
+                        </div>
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <h2 class="section-title">📚 Semua Artikel</h2>
+        <div class="blog-grid">
+            
+            <a href="/blog/tips-membuat-surat-lamaran/" class="grid-card">
+                <div class="grid-top-bar"></div>
+                <div class="grid-body">
+                    <div class="grid-meta">
+                        <span>13 Dec 2026</span>
+                        <span>1 min</span>
+                    </div>
+                    <h3>5 Tips Membuat Surat Lamaran Kerja Agar Cepat Diterima HRD</h3>
+                    <p class="grid-summary">Membuat surat lamaran kerja tidak boleh sembarangan. HRD hanya membutuhkan waktu beberapa detik untuk menilai …</p>
+                    <span class="read-more">Baca Artikel →</span>
+                </div>
+            </a>
+            
+            <a href="/blog/cara-mengurus-surat-izin/" class="grid-card">
+                <div class="grid-top-bar"></div>
+                <div class="grid-body">
+                    <div class="grid-meta">
+                        <span>12 Dec 2026</span>
+                        <span>1 min</span>
+                    </div>
+                    <h3>Cara Mengurus Surat Izin yang Baik dan Benar</h3>
+                    <p class="grid-summary">Surat izin adalah dokumen penting jika Anda berhalangan hadir. Pastikan Anda menggunakan format baku dan …</p>
+                    <span class="read-more">Baca Artikel →</span>
+                </div>
+            </a>
+            
+            <a href="/blog/pentingnya-surat-keterangan-domisili/" class="grid-card">
+                <div class="grid-top-bar"></div>
+                <div class="grid-body">
+                    <div class="grid-meta">
+                        <span>11 Dec 2026</span>
+                        <span>1 min</span>
+                    </div>
+                    <h3>Pentingnya Surat Keterangan Domisili untuk Warga Baru</h3>
+                    <p class="grid-summary">Saat pindah ke wilayah baru, Anda memerlukan Surat Keterangan Domisili untuk mengurus KTP atau keperluan bank. …</p>
+                    <span class="read-more">Baca Artikel →</span>
+                </div>
+            </a>
+            
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script>
+        var currentSlide = 0;
+        var slides = document.querySelectorAll('.slide-item');
+        var track = document.getElementById('sliderTrack');
+        var counter = document.getElementById('sliderCounter');
+
+        function updateSlider() {
+            if (!track || slides.length === 0) return;
+            track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+            if (counter) counter.innerText = (currentSlide + 1) + ' / ' + slides.length;
+        }
+
+        function moveSlide(direction) {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        
+        var startX = 0;
+        var viewport = document.querySelector('.slider-viewport');
+        if (viewport) {
+            viewport.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+            viewport.addEventListener('touchend', function(e) {
+                var diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) {
+                    moveSlide(diff > 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>

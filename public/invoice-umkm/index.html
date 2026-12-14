@@ -24,14 +24,19 @@
         }
         .nav-brand { font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .nav-brand span { color: #3b82f6; }
+        
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a:not(.nav-back) { color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:not(.nav-back):hover { color: #3b82f6; }
+
         .nav-back { 
             color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.9rem; 
-            padding: 0.5rem 1rem; border-radius: 8px; background: #f1f5f9; transition: all 0.2s; 
+            padding: 0.5rem 1rem; border-radius: 8px; background: #f1f5f9; transition: all 0.2s; margin-left: 10px;
         }
         .nav-back:hover { color: #0f172a; background: #e2e8f0; }
 
          
-        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 1rem; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%;}
+        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 1rem; flex: 1; width: 100%; box-sizing: border-box; }
         .form-container { 
             background: white; padding: 2.5rem; border-radius: 16px; 
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); 
@@ -56,7 +61,7 @@
         button:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
         
          
-        .top-bar, header.cover, footer { display: none !important; }
+        .top-bar, header.cover { display: none !important; }
         main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
 
          
@@ -74,7 +79,12 @@
         <a href="/" class="nav-brand">
             <span>📄</span> Dokumenku
         </a>
-        <a href="/" class="nav-back">← Kembali ke Beranda</a>
+        <div class="nav-links">
+            <a href="/blog/">Blog</a>
+			<a href="/tentang/">Tentang</a>
+            <a href="/kontak/">Kontak</a>
+            <a href="/" class="nav-back">← Kembali</a>
+        </div>
     </nav>
 
     <main class="content-wrapper">
@@ -341,6 +351,29 @@ function buatInvoice() {
         <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
         <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">Dibuat untuk mempermudah urusan administrasi Anda.</p>
     </footer>
+	    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var container = document.querySelector(".form-container");
+            if (container && (container.querySelector("input") || container.querySelector("textarea") || container.querySelector("select"))) {
+                
+                var resetBtn = document.createElement("button");
+                resetBtn.type = "button";
+                resetBtn.innerText = "🔄 Kosongkan Formulir";
+                resetBtn.style.cssText = "margin-top: 1rem; margin-left: 10px; padding: 0.8rem 1.2rem; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;";
+                resetBtn.onclick = function() {
+                    if (confirm("Kosongkan semua isian formulir?")) {
+                        container.querySelectorAll("input, textarea").forEach(function(el) { el.value = ""; });
+                        container.querySelectorAll("select").forEach(function(el) { el.selectedIndex = 0; });
+                        var hasil = document.getElementById("hasilSurat");
+                        if (hasil) hasil.style.display = "none";
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                };
+                
+                container.appendChild(resetBtn);
+            }
+        });
+    </script>
 
 </body>
 </html>

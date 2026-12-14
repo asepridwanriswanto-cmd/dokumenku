@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dokumenku-1l0.pages.dev/sitemap.xml
