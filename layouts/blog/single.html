@@ -50,17 +50,11 @@
         .site-footer strong { color: #0f172a; }
         @media (max-width: 600px) { .article-container { padding: 1.5rem; } .article-header h1 { font-size: 1.75rem; } }
     </style>
+	<link rel="stylesheet" href="/css/navbar.css">
 </head>
 <body>
-    <nav class="custom-navbar">
-        <a href="/" class="nav-brand"><span>📄</span> Dokumenku</a>
-        <div class="nav-links">
-            <a href="/blog/">Blog</a>
-            <a href="/tentang/">Tentang</a>
-            <a href="/kontak/">Kontak</a>
-            <a href="/blog/" class="nav-back">← Semua Artikel</a>
-        </div>
-    </nav>
+    {{ partial "navbar.html" . }}
+    
 
     <main class="content-wrapper">
         <article class="article-container">
@@ -100,9 +94,7 @@
         </div>
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
-    </footer>
+    {{ partial "footer.html" . }}
 
     <script>
         function salinLink() {

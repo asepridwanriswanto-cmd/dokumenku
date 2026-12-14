@@ -49,16 +49,10 @@
         .site-footer strong { color: #0f172a; }
         @media (max-width: 768px) { .hero-modern h1 { font-size: 2.2rem; } }
     </style>
+	<link rel="stylesheet" href="/css/navbar.css">
 </head>
 <body>
-    <nav class="custom-navbar">
-        <div class="nav-brand"><span>📄</span> Dokumenku</div>
-        <div class="nav-links">
-            <a href="/blog/">Blog</a>
-            <a href="/tentang/">Tentang</a>
-            <a href="/kontak/">Kontak</a>
-        </div>
-    </nav>
+    {{ partial "navbar.html" . }}
 
     <div class="hero-modern">
         <h1>Buat Dokumen Resmi <br><span class="gradient-text">Dalam Hitungan Detik</span></h1>
@@ -106,10 +100,7 @@
         </div>
     </div>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
-        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">Dibuat untuk mempermudah urusan administrasi Anda.</p>
-    </footer>
+    {{ partial "footer.html" . }}
 
     <script>
         function filterCards(category, btn) {

@@ -135,29 +135,17 @@
             #hasilSurat { padding: 1.5rem !important; }
         }
     </style>
+	<link rel="stylesheet" href="/css/navbar.css">
 </head>
 <body>
 
-    <nav class="custom-navbar">
-        <a href="/" class="nav-brand">
-            <span>📄</span> Dokumenku
-        </a>
-        <div class="nav-links">
-            <a href="/blog/">Blog</a>
-            <a href="/tentang/">Tentang</a>
-            <a href="/kontak/">Kontak</a>
-            <a href="/" class="nav-back">← Kembali</a>
-        </div>
-    </nav>
+    {{ partial "navbar.html" . }}
 
     <main class="content-wrapper">
         {{ .Content }}
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
-        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">Dibuat untuk mempermudah urusan administrasi Anda.</p>
-    </footer>
+    {{ partial "footer.html" . }}
 
 </body>
 </html>
