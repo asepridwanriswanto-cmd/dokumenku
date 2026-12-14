@@ -96,6 +96,29 @@
         <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
         <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">Dibuat untuk mempermudah urusan administrasi Anda.</p>
     </footer>
+	    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var container = document.querySelector(".form-container");
+            if (container && (container.querySelector("input") || container.querySelector("textarea") || container.querySelector("select"))) {
+                // Buat tombol reset otomatis
+                var resetBtn = document.createElement("button");
+                resetBtn.type = "button";
+                resetBtn.innerText = "🔄 Kosongkan Formulir";
+                resetBtn.style.cssText = "margin-top: 1rem; margin-left: 10px; padding: 0.8rem 1.2rem; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;";
+                resetBtn.onclick = function() {
+                    if (confirm("Kosongkan semua isian formulir?")) {
+                        container.querySelectorAll("input, textarea").forEach(function(el) { el.value = ""; });
+                        container.querySelectorAll("select").forEach(function(el) { el.selectedIndex = 0; });
+                        var hasil = document.getElementById("hasilSurat");
+                        if (hasil) hasil.style.display = "none";
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                };
+                // Sisipkan di dalam form-container (di bawah tombol buat surat)
+                container.appendChild(resetBtn);
+            }
+        });
+    </script>
 
 </body>
 </html>
