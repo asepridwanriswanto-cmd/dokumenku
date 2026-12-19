@@ -10,6 +10,23 @@
     <meta name="description" content="Buat {{ .Title }} secara instan di Dokumenku. Cukup isi formulir dan langsung cetak sebagai PDF.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="canonical" href="{{ .Permalink }}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "{{ .Title }} - Dokumenku",
+      "url": "{{ .Permalink }}",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      },
+      "description": "Buat {{ .Title }} secara instan di Dokumenku dan simpan sebagai PDF."
+    }
+    </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background-color: #f8fafc; font-family: 'Inter', sans-serif; color: #334155; display: flex; flex-direction: column; min-height: 100vh; }
@@ -112,10 +129,24 @@
         .site-footer strong { color: #0f172a; }
 
         /* ATURAN KHUSUS SAAT DICETAK KE PDF */
+                /* ATURAN CETAK PDF / A4 GLOBAL */
         @media print {
-            @page { size: A4; margin: 2cm; }
-            body * { visibility: hidden; }
-            #hasilSurat, #hasilSurat * { visibility: visible; }
+            @page {
+                size: A4;
+                margin: 1.8cm 2cm;
+            }
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body * {
+                visibility: hidden !important;
+            }
+            #hasilSurat,
+            #hasilSurat * {
+                visibility: visible !important;
+            }
             #hasilSurat {
                 position: absolute !important;
                 left: 0 !important;
@@ -129,8 +160,28 @@
                 border-radius: 0 !important;
                 overflow: visible !important;
                 display: block !important;
+                background: #ffffff !important;
             }
-            .no-print { display: none !important; }
+            #hasilSurat table {
+                page-break-inside: auto;
+            }
+            #hasilSurat tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            #hasilSurat .ttd-container,
+            #hasilSurat .ttd-container-single,
+            #hasilSurat .ttd-container-double {
+                page-break-inside: avoid;
+            }
+            .custom-navbar,
+            .site-footer,
+            .no-print,
+            .privacy-note,
+            .btn-reset-form {
+                display: none !important;
+                visibility: hidden !important;
+            }
         }
 
         @media (max-width: 600px) {
