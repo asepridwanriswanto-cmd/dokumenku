@@ -1,7 +1,9 @@
-baseURL = 'https://contoh.pages.dev/'
-languageCode = 'id-id'
+baseURL = 'https://dokumenku-1l0.pages.dev/'
+locale = 'id-id'
 title = 'Dokumenku'
 theme = 'ananke'
+enableRobotsTXT = true
+timeZone = 'Asia/Jakarta'
 
 [markup.goldmark.renderer]
 unsafe = true

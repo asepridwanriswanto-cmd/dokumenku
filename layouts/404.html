@@ -4,52 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Halaman Tidak Ditemukan - Dokumenku</title>
-    <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/navbar.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
-        
-        /* Navbar */
-        .custom-navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
-        .nav-brand { font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .nav-brand span { color: #3b82f6; }
-
-        /* Konten 404 */
-        .error-container { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; }
-        .error-code { font-size: 8rem; font-weight: 800; color: #e2e8f0; line-height: 1; margin-bottom: 1rem; letter-spacing: -5px; }
-        .error-title { font-size: 2rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; }
-        .error-desc { font-size: 1.1rem; color: #64748b; max-width: 500px; margin-bottom: 2rem; line-height: 1.6; }
-        
-        .btn-home { 
-            display: inline-block; padding: 1rem 2rem; background-color: #3b82f6; color: white; 
-            text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.1rem; 
-            transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3); 
-        }
-        .btn-home:hover { background-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.4); }
-		        .site-footer { background-color: #ffffff; border-top: 1px solid #e2e8f0; padding: 2rem 1rem; text-align: center; margin-top: auto;}
-        .site-footer p { color: #64748b; font-size: 0.95rem; margin: 0; }
-        .site-footer strong { color: #0f172a; }
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; color: #334155; display: flex; flex-direction: column; min-height: 100vh; }
+        .error-container { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 1rem; }
+        .error-code { font-size: 7rem; font-weight: 800; color: #dbeafe; line-height: 1; margin-bottom: 0.5rem; letter-spacing: -4px; }
+        .error-title { font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.8rem; }
+        .error-desc { font-size: 1.05rem; color: #64748b; max-width: 480px; margin-bottom: 2rem; line-height: 1.6; }
+        .btn-home { display: inline-block; padding: 0.85rem 1.8rem; background-color: #2563eb; color: white; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 6px rgba(37,99,235,0.25); }
+        .btn-home:hover { background-color: #1d4ed8; transform: translateY(-2px); }
     </style>
 </head>
 <body>
-
-    <nav class="custom-navbar">
-        <a href="/" class="nav-brand">
-            <span>📄</span> Dokumenku
-        </a>
-    </nav>
+    {{ partial "navbar.html" . }}
 
     <div class="error-container">
         <div class="error-code">404</div>
         <h1 class="error-title">Halaman Tidak Ditemukan</h1>
-        <p class="error-desc">Maaf, sepertinya halaman yang Anda cari telah dipindahkan, dihapus, atau tidak pernah ada. Silakan kembali ke Beranda untuk menemukan apa yang Anda butuhkan.</p>
+        <p class="error-desc">Maaf, alamat yang Anda cari tidak tersedia, sudah dipindahkan, atau salah ketik. Silakan kembali ke beranda untuk memilih format surat yang Anda butuhkan.</p>
         <a href="/" class="btn-home">← Kembali ke Beranda</a>
     </div>
-	    <footer class="site-footer">
-        <p>&copy; 2026 <strong>Dokumenku</strong>. Hak Cipta Dilindungi.</p>
-    </footer>
 
+    {{ partial "footer.html" . }}
 </body>
 </html>
