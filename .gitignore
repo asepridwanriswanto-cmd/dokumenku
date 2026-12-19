@@ -1,0 +1,8 @@
+# Folder hasil build lokal (Cloudflare build otomatis)
+public/
+resources/_gen/
+.hugo_build.lock
+
+# File sistem
+.DS_Store
+Thumbs.db
