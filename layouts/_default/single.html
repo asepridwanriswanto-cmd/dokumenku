@@ -137,10 +137,99 @@
             .form-container { padding: 1.5rem; }
             #hasilSurat { padding: 1.5rem !important; }
         }
+		        /* CATATAN PRIVASI & TOMBOL RESET */
+        .privacy-note {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            font-size: 0.88rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-reset-form {
+            margin-top: 1rem;
+            margin-left: 10px;
+            padding: 0.8rem 1.2rem;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-reset-form:hover {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
     </style>
 	<link rel="stylesheet" href="/css/navbar.css">
 </head>
 <body>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var container = document.querySelector(".form-container");
+            if (!container) return;
+
+            var hasInputs = container.querySelector("input, textarea, select");
+            if (!hasInputs) return;
+
+            // 1. Sisipkan catatan privasi di paling atas form (jika belum ada)
+            if (!container.querySelector(".privacy-note")) {
+                var note = document.createElement("div");
+                note.className = "privacy-note";
+                note.innerHTML = "<span>🔒</span> <span><strong>Privasi Terjaga:</strong> Data yang Anda ketik tidak dikirim atau disimpan di server mana pun. Semua diproses langsung di perangkat Anda.</span>";
+                container.insertBefore(note, container.firstChild);
+            }
+
+            // 2. Cari tombol utama pembuat surat/invoice
+            var mainBtn = null;
+            var allButtons = container.querySelectorAll("button");
+            for (var i = 0; i < allButtons.length; i++) {
+                var txt = (allButtons[i].innerText || "").toLowerCase();
+                if (txt.indexOf("buat") !== -1 || txt.indexOf("tampilkan") !== -1) {
+                    mainBtn = allButtons[i];
+                    break;
+                }
+            }
+
+            // 3. Buat tombol kosongkan formulir
+            if (mainBtn && !container.querySelector(".btn-reset-form")) {
+                var resetBtn = document.createElement("button");
+                resetBtn.type = "button";
+                resetBtn.className = "btn-reset-form";
+                resetBtn.innerText = "🔄 Kosongkan Formulir";
+                resetBtn.onclick = function() {
+                    if (confirm("Kosongkan semua isian formulir?")) {
+                        container.querySelectorAll("input, textarea").forEach(function(el) {
+                            if (el.type !== "button" && el.type !== "submit") el.value = "";
+                        });
+                        container.querySelectorAll("select").forEach(function(el) {
+                            el.selectedIndex = 0;
+                        });
+                        // Sembunyikan hasil surat jika ada
+                        var hasil = document.getElementById("hasilSurat");
+                        if (hasil) hasil.style.display = "none";
+                        var resultBox = document.getElementById("resultBox");
+                        if (resultBox) resultBox.style.display = "none";
+                        // Trigger event change untuk dropdown dinamis jika diperlukan
+                        container.querySelectorAll("select").forEach(function(el) {
+                            el.dispatchEvent(new Event("change"));
+                        });
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                };
+                mainBtn.parentNode.insertBefore(resetBtn, mainBtn.nextSibling);
+            }
+        });
+    </script>
 
     {{ partial "navbar.html" . }}
 
